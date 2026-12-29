@@ -223,3 +223,4 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/shot.sh reg
 hl.bind("ALT + Print", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/shot.sh window"))
 
 hl.bind("SUPER + CTRL + N", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/notif.sh"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/store/store"))
