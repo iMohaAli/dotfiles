@@ -1,0 +1,142 @@
+[
+ {
+  "name": "Audacious",
+  "id": "audacious",
+  "type": "pacman"
+ },
+ {
+  "name": "Bottles",
+  "id": "com.usebottles.bottles",
+  "type": "flatpak"
+ },
+ {
+  "name": "Boxes",
+  "id": "org.gnome.Boxes",
+  "type": "flatpak"
+ },
+ {
+  "name": "Claude Desktop",
+  "id": "claude-desktop",
+  "type": "aur"
+ },
+ {
+  "name": "Docker",
+  "id": "docker",
+  "type": "pacman"
+ },
+ {
+  "name": "FreesmLauncher",
+  "id": "freesmlauncher-bin",
+  "type": "aur"
+ },
+ {
+  "name": "Geany",
+  "id": "geany",
+  "type": "pacman"
+ },
+ {
+  "name": "Gear Lever",
+  "id": "it.mijorus.gearlever",
+  "type": "flatpak"
+ },
+ {
+  "name": "GHex",
+  "id": "org.gnome.GHex",
+  "type": "flatpak"
+ },
+ {
+  "name": "GParted",
+  "id": "gparted",
+  "type": "pacman"
+ },
+ {
+  "name": "Heroic",
+  "id": "heroic-games-launcher-bin",
+  "type": "aur"
+ },
+ {
+  "name": "KiCad",
+  "id": "kicad",
+  "type": "pacman"
+ },
+ {
+  "name": "LibreOffice",
+  "id": "org.libreoffice.LibreOffice",
+  "type": "flatpak"
+ },
+ {
+  "name": "LocalSend",
+  "id": "org.localsend.localsend_app",
+  "type": "flatpak"
+ },
+ {
+  "name": "Motrix",
+  "id": "net.agalwood.Motrix",
+  "type": "flatpak"
+ },
+ {
+  "name": "Neovim",
+  "id": "neovim",
+  "type": "pacman"
+ },
+ {
+  "name": "Obsidian",
+  "id": "md.obsidian.Obsidian",
+  "type": "flatpak"
+ },
+ {
+  "name": "Okular",
+  "id": "org.kde.okular",
+  "type": "flatpak"
+ },
+ {
+  "name": "PCSX2",
+  "id": "pcsx2-latest-bin",
+  "type": "aur"
+ },
+ {
+  "name": "Proton VPN",
+  "id": "proton-vpn-gtk-app",
+  "type": "pacman"
+ },
+ {
+  "name": "RPCS3",
+  "id": "rpcs3-git",
+  "type": "aur"
+ },
+ {
+  "name": "Steam",
+  "id": "com.valvesoftware.Steam",
+  "type": "flatpak"
+ },
+ {
+  "name": "Telegram",
+  "id": "org.telegram.desktop",
+  "type": "flatpak"
+ },
+ {
+  "name": "Tor",
+  "id": "tor",
+  "type": "pacman"
+ },
+ {
+  "name": "Warp",
+  "id": "warp-terminal-bin",
+  "type": "aur"
+ },
+ {
+  "name": "Weylus",
+  "id": "weylus-community-bin",
+  "type": "aur"
+ },
+ {
+  "name": "Wine",
+  "id": "wine",
+  "type": "pacman"
+ },
+ {
+  "name": "ZeroTier",
+  "id": "zerotier-one",
+  "type": "pacman"
+ }
+]

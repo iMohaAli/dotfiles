@@ -23,7 +23,7 @@ PKGS=(
   networkmanager bluez bluez-utils blueman sof-firmware
   nvidia-open nvidia-prime libva-nvidia-driver intel-ucode upower
   ttf-dejavu ttf-nerd-fonts-symbols-mono ttf-amiri
-  firefox nemo
+  firefox nemo python qt6-svg
 )
 
 say "Installing packages"
@@ -53,6 +53,10 @@ done
 lua="$HOME/.config/hypr/hyprland.lua"
 sed -i 's|^local files *=.*|local files    = "nemo"|' "$lua"
 sed -i 's|/opt/vscode/code --no-sandbox|code|' "$lua"
+
+say "Adding the app store to the launcher"
+mkdir -p "$HOME/.local/share/applications"
+printf '[Desktop Entry]\nType=Application\nName=Apps Store\nExec=%s/.config/store/store\n' "$HOME" > "$HOME/.local/share/applications/store.desktop"
 
 say "Copying wallpapers"
 mkdir -p "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots"
