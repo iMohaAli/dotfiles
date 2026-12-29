@@ -8,3 +8,6 @@ rbk() {
 }
 case "$PROMPT_COMMAND" in *rbk*) ;; *) PROMPT_COMMAND="rbk${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;; esac
 PS1='\[\e[48;2;119;136;164;38;2;244;242;238m\] $ \[\e[0m\] '
+# soft highlight behind the command text only
+PS1='\[\e[48;2;119;136;164;38;2;244;242;238m\] $ \[\e[48;2;217;213;205;38;2;46;46;46m\] '
+PS0='\e[0m\e[J'
