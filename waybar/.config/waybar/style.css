@@ -1,0 +1,13 @@
+* { font-family: "DejaVu Sans Mono", "Symbols Nerd Font Mono"; font-size: 15px; border: none; border-radius: 0; min-height: 0; }
+window#waybar { background: #e4e0d8; color: #2e2e2e; border-bottom: 2px dashed #6b6860; }
+#workspaces button { padding: 0 12px; color: #6b6860; background: transparent; }
+#workspaces button.active { background: #7788a4; color: #f4f2ee; }
+#window { font-style: italic; color: #6b6860; padding: 0 12px; }
+#clock, #language, #network, #bluetooth, #pulseaudio, #battery { padding: 0 14px; }
+#network, #bluetooth, #pulseaudio, #battery { font-size: 17px; }
+#network.disconnected { color: #6b6860; }
+#battery.warning { background: #d9d5cd; }
+#battery.critical { background: #2e2e2e; color: #f4f2ee; }
+#custom-power { background: #7788a4; color: #f4f2ee; padding: 0 16px; }
+#custom-power:hover { background: #546179; }
+#bluetooth.off, #bluetooth.disabled { color: #6b6860; }

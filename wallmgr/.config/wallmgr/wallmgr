@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+# Rofi-style wallpaper manager: opens the UI, then applies the pick with swaybg
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import time
+
+HOME = os.path.expanduser("~")
+DIR = os.path.join(HOME, ".config", "wallmgr")
+QML = os.path.join(DIR, "wallmgr.qml")
+STATE = os.path.join(DIR, "current")
+MARK = "WALLMGR_PICK:"
+W, H = 1240, 540
+NULL = subprocess.DEVNULL
+ENC = dict(encoding="utf-8", errors="surrogateescape")
+
+
+def old_pids():
+    r = subprocess.run(["pgrep", "-x", "swaybg"], capture_output=True, text=True)
+    return r.stdout.split()
+
+
+def set_wallpaper(path):
+    old = old_pids()
+    subprocess.Popen(
+        ["swaybg", "-i", path, "-m", "fill"],
+        stdin=NULL, stdout=NULL, stderr=NULL, start_new_session=True,
+    )
+    time.sleep(0.4)
+    for p in old:
+        try:
+            os.kill(int(p), signal.SIGTERM)
+        except (ProcessLookupError, ValueError):
+            pass
+    with open(STATE, "w", **ENC) as f:
+        f.write(path + "\n")
+
+
+def float_window():
+    """Make the window floating and centered (stable hyprctl dispatchers)."""
+    import json
+    for _ in range(60):
+        time.sleep(0.05)
+        try:
+            out = subprocess.run(["hyprctl", "clients", "-j"],
+                                 capture_output=True, text=True, timeout=2).stdout
+            clients = json.loads(out)
+        except Exception:
+            continue
+        for c in clients:
+            if c.get("title") == "wallmgr":
+                addr = "address:" + c["address"]
+                if not c.get("floating"):
+                    subprocess.run(["hyprctl", "dispatch", "setfloating", addr], stdout=NULL, stderr=NULL)
+                subprocess.run(["hyprctl", "dispatch", "resizewindowpixel", "exact %d %d,%s" % (W, H, addr)],
+                               stdout=NULL, stderr=NULL)
+                subprocess.run(["hyprctl", "dispatch", "focuswindow", addr], stdout=NULL, stderr=NULL)
+                subprocess.run(["hyprctl", "dispatch", "centerwindow"], stdout=NULL, stderr=NULL)
+                return
+
+
+def main():
+    if "--restore" in sys.argv:          # at session start: restore the last chosen wallpaper
+        time.sleep(1.5)
+        try:
+            with open(STATE, **ENC) as f:
+                path = f.read().strip()
+        except OSError:
+            return
+        if path and os.path.isfile(path):
+            set_wallpaper(path)
+        return
+
+    # the same shortcut closes the manager if it is already open
+    if subprocess.run(["pgrep", "-f", "wallmgr.qml"], stdout=NULL).returncode == 0:
+        subprocess.run(["pkill", "-f", "wallmgr.qml"])
+        return
+
+    qml = shutil.which("qml6") or shutil.which("qml") or "/usr/lib/qt6/bin/qml"
+    proc = subprocess.Popen([qml, QML], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, **ENC)
+    threading.Thread(target=float_window, daemon=True).start()
+
+    picked = None
+    for line in proc.stdout:
+        if MARK in line:
+            picked = line.split(MARK, 1)[1].strip()
+            break
+    try:
+        proc.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+    if picked and os.path.isfile(picked):
+        set_wallpaper(picked)
+
+
+if __name__ == "__main__":
+    main()

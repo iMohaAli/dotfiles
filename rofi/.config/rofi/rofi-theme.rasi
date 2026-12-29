@@ -1,0 +1,36 @@
+* {
+  bg:      #e4e0d8;
+  stripe:  #d9d5cd;
+  fg:      #2e2e2e;
+  muted:   #6b6860;
+  accent:  #7788a4;
+  selfg:   #f4f2ee;
+  font: "DejaVu Sans Mono 13";
+  background-color: transparent;
+  text-color: @fg;
+}
+window {
+  background-color: @bg;
+  width: 80%;
+  border: 0;
+  border-radius: 0;
+  padding: 6px;
+}
+mainbox { children: [inputbar, listview]; spacing: 6px; }
+inputbar {
+  children: [prompt, entry, num-filtered-rows, textbox-sep, num-rows];
+  border: 0 0 1px 0 dash;
+  border-color: @muted;
+  padding: 0 0 6px 0;
+}
+prompt { text-color: @fg; }
+entry { placeholder: " Type to filter"; placeholder-color: @muted; }
+textbox-sep { expand: false; str: "/"; text-color: @muted; }
+num-filtered-rows, num-rows { expand: false; text-color: @muted; }
+listview { lines: 15; scrollbar: true; spacing: 0; fixed-height: true; }
+scrollbar { handle-color: @fg; handle-width: 6px; }
+element { padding: 5px 4px; }
+element normal.normal { background-color: @bg; }
+element alternate.normal, element alternate.active, element alternate.urgent { background-color: @stripe; }
+element selected.normal { background-color: @accent; text-color: @selfg; }
+element-text { highlight: none; text-color: inherit; }

@@ -1,0 +1,9 @@
+configuration {
+  modi: "drun,run,window";
+  show-icons: false;
+  drun-display-format: "{name} <span size='small'><i>({generic})</i></span>";
+  display-drun: "drun";
+  display-run: "run";
+  display-window: "window";
+}
+@theme "rofi-theme"

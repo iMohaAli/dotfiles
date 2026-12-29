@@ -1,0 +1,21 @@
+[global]
+    font = "DejaVu Sans Mono 13"
+    origin = top-center
+    offset = (0, 46)
+    width = 400
+    frame_width = 0
+    corner_radius = 0
+    padding = 12
+    horizontal_padding = 16
+    background = "#e4e0d8"
+    foreground = "#2e2e2e"
+
+[osd]
+    category = "osd"
+    format = "%b"
+    markup = full
+    icon_position = off
+    timeout = 1500ms
+    override_dbus_timeout = 1500ms
+    background = "#e4e0d8"
+    foreground = "#2e2e2e"
