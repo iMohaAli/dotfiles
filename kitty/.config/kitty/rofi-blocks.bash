@@ -21,7 +21,7 @@ rbp() {
   if [ "$rows" -ge "$LINES" ]; then return; fi
   printf '\e[%dA\r\e[J\e]133;A\a' "$rows"
   printf '\e[48;2;119;136;164;38;2;244;242;238m $ \e[0m '
-  printf '\e[48;2;217;213;205;38;2;46;46;46m%s\e[0m\n' "$c"
+  printf '\e[48;2;197;204;217;38;2;46;46;46m%s\e[0m\n\r' "$c"
 }
 case "$PROMPT_COMMAND" in *rbk*) ;; *) PROMPT_COMMAND="rbk${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;; esac
 PS1='\[\e[48;2;119;136;164;38;2;244;242;238m\] $ \[\e[0m\] '
