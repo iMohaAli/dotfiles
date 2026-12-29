@@ -1,0 +1,41 @@
+# rofi-style GRUB theme
+title-text: ""
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+desktop-image: "background.png"
+desktop-color: "#7788a4"
+terminal-font: "DejaVu Sans Mono Regular 18"
+
++ boot_menu {
+    left = 50%-442
+    top = 50%-66
+    width = 884
+    height = 184
+    item_font = "DejaVu Sans Mono Regular 26"
+    item_color = "#2e2e2e"
+    selected_item_font = "DejaVu Sans Mono Regular 26"
+    selected_item_color = "#f4f2ee"
+    item_height = 46
+    item_padding = 8
+    item_spacing = 0
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = false
+}
+
++ label {
+    id = "__timeout__"
+    text = "Booting in %d seconds"
+    font = "DejaVu Sans Mono Regular 18"
+    color = "#2e2e2e"
+    left = 20
+    top = 100%-34
+    width = 500
+    height = 24
+    align = "left"
+}

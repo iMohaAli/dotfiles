@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Rofi
+Description=Rofi-styled login screen with the form on the right
+Author=iMohaAli
+Version=1.0
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=rofi
+Theme-API=2.0
+QTVersion=6

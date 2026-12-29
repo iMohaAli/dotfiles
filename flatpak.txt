@@ -1,0 +1,11 @@
+com.usebottles.bottles
+com.valvesoftware.Steam
+it.mijorus.gearlever
+md.obsidian.Obsidian
+net.agalwood.Motrix
+org.gnome.Boxes
+org.gnome.GHex
+org.kde.okular
+org.libreoffice.LibreOffice
+org.localsend.localsend_app
+org.telegram.desktop
