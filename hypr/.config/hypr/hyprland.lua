@@ -224,3 +224,5 @@ hl.bind("ALT + Print", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/shot.sh windo
 
 hl.bind("SUPER + CTRL + N", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/notif.sh"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/store/store"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/brightkey.sh up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/brightkey.sh down"), { locked = true, repeating = true })

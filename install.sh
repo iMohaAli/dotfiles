@@ -21,7 +21,7 @@ PKGS=(
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent
   pipewire pipewire-pulse pipewire-alsa wireplumber libpulse pavucontrol
   networkmanager bluez bluez-utils blueman sof-firmware
-  nvidia-open nvidia-prime libva-nvidia-driver intel-ucode upower
+  nvidia-open nvidia-prime libva-nvidia-driver intel-ucode upower brightnessctl
   ttf-dejavu ttf-nerd-fonts-symbols-mono ttf-amiri
   firefox nemo python qt6-svg
 )
