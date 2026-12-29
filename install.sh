@@ -88,6 +88,11 @@ else
   say "GRUB not found, skipping its theme"
 fi
 
+say "Loading the terminal prompt"
+if ! grep -q 'rofi-blocks.bash' "$HOME/.bashrc" 2>/dev/null; then
+  echo 'source ~/.config/kitty/rofi-blocks.bash' >> "$HOME/.bashrc"
+fi
+
 say "Enabling services"
 sudo systemctl enable NetworkManager.service bluetooth.service sddm.service
 
